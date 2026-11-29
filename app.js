@@ -2408,6 +2408,38 @@ function renderQuick() {
 // GAME BOARD
 // ============================================================
 
+function renderPhase6Context(awayTeam, homeTeam) {
+    const context = DATA?.game_context;
+    const game = context?.games?.find(
+        row => row.away_team === awayTeam && row.home_team === homeTeam
+    );
+    if (!game) return "";
+
+    const number = (value, suffix = "") =>
+        Number.isFinite(value) ? `${value.toFixed(1)}${suffix}` : "—";
+
+    const teamLine = (side, impliedPoints) =>
+        `Implied points ${number(impliedPoints)} · ` +
+        `Offensive efficiency ${number(side.offensive_environment_score, "/100")} · ` +
+        `Opposing defense vulnerability ${number(side.defensive_vulnerability_score, "/100")}`;
+
+    return `
+        <div class="game-meta" aria-label="Phase 6 game context">
+            <div class="player-sub">
+                <strong>Phase 6 Game Context</strong>
+                ${number(game.game_context_score, "/100")} ·
+                History through Week ${number(context.completed_through_week).replace(".0", "")}
+            </div>
+            <div class="player-sub">
+                Pace ${number(game.away.pace_environment_score, "/100")} ·
+                Combined plays per game ${number(game.away.combined_plays_per_game)} ·
+                Wind ${number(game.wind_mph, " mph")}
+            </div>
+            <div class="player-sub">Away · ${teamLine(game.away, game.away_implied_points)}</div>
+            <div class="player-sub">Home · ${teamLine(game.home, game.home_implied_points)}</div>
+        </div>`;
+}
+
 function renderGames() {
 
     const search =
@@ -2736,7 +2768,8 @@ const teams =
                 </div>
 
                 <div class="expand">
-
+                
+                    ${renderPhase6Context(awayTeam, homeTeam)}
                     ${featuredPlayersHtml}
 
                     <div class="teams">

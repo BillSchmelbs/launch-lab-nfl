@@ -1,0 +1,109 @@
+.sim .hero h1 {
+    max-width: none;
+}
+
+.sim-slate {
+    margin-top: 32px;
+}
+
+.sim-slate > p,
+.sim-game .sim-summary,
+.sim-venue,
+.sim-forecast,
+.sim-meta {
+    color: var(--muted);
+}
+
+#sim-games {
+    display: grid;
+    gap: 10px;
+}
+
+.sim-game {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    overflow: hidden;
+}
+
+.sim-game summary {
+    cursor: pointer;
+    padding: 16px 20px;
+    font-size: 1rem;
+}
+
+.sim-matchup {
+    display: inline-block;
+    padding-left: 6px;
+    font-weight: 700;
+}
+
+.sim-summary {
+    display: block;
+    padding: 4px 0 0 23px;
+    font-size: .875rem;
+}
+
+.sim-body {
+    border-top: 1px solid var(--line);
+    padding: 16px 20px 20px;
+}
+
+.sim-body p {
+    margin: 0 0 12px;
+}
+
+.sim-scenario-label {
+    display: grid;
+    gap: 6px;
+    width: fit-content;
+    max-width: 100%;
+    margin-bottom: 16px;
+}
+
+.sim-scenario {
+    max-width: 100%;
+    min-height: 44px;
+    padding: 8px 12px;
+    border-radius: 8px;
+    border: 1px solid var(--line);
+    background: var(--panel2);
+    color: var(--text);
+}
+
+.sim table {
+    width: 100%;
+    max-width: 540px;
+    border-collapse: collapse;
+    margin-bottom: 12px;
+}
+
+.sim th,
+.sim td {
+    padding: 8px;
+    text-align: left;
+    border-bottom: 1px solid var(--line);
+}
+
+.sim-results ul {
+    padding-left: 22px;
+}
+
+.sim-results li + li {
+    margin-top: 8px;
+}
+
+.sim-results h3 {
+    margin: 20px 0 8px;
+}
+
+@media (max-width: 480px) {
+    .sim-game summary,
+    .sim-body {
+        padding-inline: 12px;
+    }
+
+    .sim .hero h1 {
+        font-size: clamp(1.75rem, 10vw, 2.5rem) !important;
+    }
+}

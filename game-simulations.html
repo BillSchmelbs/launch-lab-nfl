@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="theme-color" content="#071018">
+    <title>Game Simulations | Launch Lab NFL</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="game-simulations.css">
+    <script type="module" src="game-simulations.js"></script>
+</head>
+<body>
+    <header class="topbar">
+        <a class="brand" href="./"><img src="assets/launch-lab-logo.svg" alt="Launch Lab NFL"></a>
+        <nav aria-label="Main navigation">
+            <a class="navbtn" href="./">Weekly Board</a>
+            <a class="navbtn" href="./?tab=rankings">Rankings</a>
+            <a class="navbtn" href="./?tab=performance">Model Performance</a>
+            <a class="navbtn active" href="game-simulations.html" aria-current="page">Game Simulations</a>
+        </nav>
+    </header>
+    <main class="sim">
+        <section class="hero">
+            <div>
+                <div class="eyebrow" id="sim-week-label"></div>
+                <h1>Game Simulations</h1>
+                <p>Explore the weekly slate and compare simulated scores and game scripts across weather scenarios.</p>
+            </div>
+            <div class="weekbox">
+                <label for="sim-week">Select week</label>
+                <select id="sim-week" disabled></select>
+            </div>
+        </section>
+        <section class="sim-slate" aria-labelledby="sim-slate-title">
+            <h2 id="sim-slate-title">Weekly slate</h2>
+            <p id="sim-status" role="status">Loading weekly slate…</p>
+            <div id="sim-games"></div>
+        </section>
+    </main>
+    <template id="sim-game">
+        <details class="sim-game">
+            <summary>
+                <span class="sim-matchup"></span>
+                <span class="sim-summary"></span>
+            </summary>
+            <div class="sim-body">
+                <p class="sim-venue"></p>
+                <p class="sim-forecast"></p>
+                <label class="sim-scenario-label">Weather scenario <select class="sim-scenario"></select></label>
+                <div class="sim-results" aria-live="polite"></div>
+            </div>
+        </details>
+    </template>
+</body>
+</html>

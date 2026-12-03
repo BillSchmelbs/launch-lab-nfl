@@ -16,3 +16,51 @@ Colab computes Launch Lab privately → Phase 9 export creates sanitized JSON �
 
 ## Privacy
 Do not upload private engine `.py` files, raw NFL model datasets, Phase 2–8 formulas, or notebooks to the public Pages repository. Only upload this site plus sanitized site-data JSON.
+
+## Game Simulations preview and data
+
+Run `python -m http.server 3000` from the repository root and open
+`/game-simulations.html`. The page uses `data/index.json` for the active week and
+`data/simulations/index.json` for the published simulation week list. Each
+manifest entry gives a zero-padded `week_key` and a weekly file name. The weekly
+file contains the complete slate, including games with empty `scenarios`.
+
+After verifying the private simulator and its inputs, adapt its per-trial
+outputs into a private batch JSON with a `week_key` and `batches` array. Each
+batch requires:
+
+- `game_id` matching a game in the slate and `scenario` set to `forecast`,
+  `normal`, `heavy_rain`, `strong_wind`, or `heavy_rain_strong_wind`.
+- `verified: true` after confirming the scenario actually reaches the model.
+  Supply a timezone-aware `generated_at`, integer `seed`, and the `trials`
+  array with paired integer `away` and `home` final scores for each run.
+- For forecast batches, a `forecast` object with `summary` and timezone-aware
+  `captured_at`. For what-if batches, provide a `conditions` string describing
+  the modeled inputs. Supply `roof` when the modeled roof condition is known.
+- Optionally, a `workload` array with `player`, `team`, `stat` (carries, targets, or
+  receptions), and `values` aligned to the trial array. Include only players
+  approved for public workload summaries.
+
+Run `python scripts/export_simulations.py SLATE PRIVATE_BATCHES OUTPUT` and
+review the resulting weekly JSON before copying it into `data/simulations`.
+Publish the aggregate JSON only. Keep raw trials and the Colab simulator private.
+Match seeds and trial counts across scenarios where practical. The exporter
+reports mismatches for batches within a game. A scenario can also carry an
+`unavailable_reason` in the weekly file when a known limitation prevents a run.
+
+The exporter uses per-team medians and linearly interpolated 10th and 90th
+percentiles. Script labels use final scores and margins. A single run can match
+multiple labels, and “One team pulls away” describes final margin because
+the export does not require play-by-play. Workload deltas compare the run
+subset for each script to all runs for the same weather scenario.
+
+### Week 13 pilot
+
+KC at LA uses the private Showdown drive sampler with 2026 regular-season
+play-by-play from Weeks 1–12 and the pregame Week 13 depth chart. The
+football-only adapter exports scores and football stats before DFS processing.
+It uses the same seed and sample count across the four presets. The rain and
+wind labels describe donor-drive reweighting assumptions without calibrated
+rainfall or wind-speed thresholds. They represent hypothetical outdoor exposure
+for this covered venue. Workload summaries use sampled carries and completed
+receptions. The original engine does not track simulated targets.

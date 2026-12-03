@@ -1,0 +1,770 @@
+{
+  "schema_version": 1,
+  "week_key": "2026-13",
+  "schedule_source": "https://www.nfl.com/schedules/2026/by-week/week-13",
+  "games": [
+    {
+      "id": "KC-LA",
+      "away": "KC",
+      "home": "LA",
+      "kickoff": "2026-12-03T20:15:00-05:00",
+      "scenarios": {
+        "normal": {
+          "verified": true,
+          "count": 10000,
+          "seed": 42,
+          "generated_at": "2026-12-03T21:34:15.366305+00:00",
+          "conditions": "Baseline donor weights with no weather penalty.",
+          "scores": {
+            "away": {
+              "p10": 9.0,
+              "p50": 20.0,
+              "p90": 34.0
+            },
+            "home": {
+              "p10": 7.0,
+              "p50": 20.0,
+              "p90": 34.0
+            }
+          },
+          "scripts": [
+            {
+              "label": "Close game",
+              "definition": "Final margin of seven points or fewer.",
+              "frequency": 0.3893,
+              "workload": [
+                {
+                  "player": "Kenneth Walker III",
+                  "team": "KC",
+                  "stat": "carries",
+                  "script_mean": 8.063960955561264,
+                  "scenario_mean": 8.1568
+                },
+                {
+                  "player": "Blake Corum",
+                  "team": "LA",
+                  "stat": "carries",
+                  "script_mean": 12.345491908553814,
+                  "scenario_mean": 12.6501
+                },
+                {
+                  "player": "Rashee Rice",
+                  "team": "KC",
+                  "stat": "receptions",
+                  "script_mean": 3.8309786796814795,
+                  "scenario_mean": 3.9116
+                },
+                {
+                  "player": "Konata Mumpfield",
+                  "team": "LA",
+                  "stat": "receptions",
+                  "script_mean": 3.2835859234523506,
+                  "scenario_mean": 3.3433
+                }
+              ]
+            },
+            {
+              "label": "One team pulls away",
+              "definition": "Final margin of at least 14 points.",
+              "frequency": 0.3757,
+              "workload": [
+                {
+                  "player": "Kenneth Walker III",
+                  "team": "KC",
+                  "stat": "carries",
+                  "script_mean": 8.27388874101677,
+                  "scenario_mean": 8.1568
+                },
+                {
+                  "player": "Blake Corum",
+                  "team": "LA",
+                  "stat": "carries",
+                  "script_mean": 13.03673143465531,
+                  "scenario_mean": 12.6501
+                },
+                {
+                  "player": "Rashee Rice",
+                  "team": "KC",
+                  "stat": "receptions",
+                  "script_mean": 4.007186585041256,
+                  "scenario_mean": 3.9116
+                },
+                {
+                  "player": "Konata Mumpfield",
+                  "team": "LA",
+                  "stat": "receptions",
+                  "script_mean": 3.4357199893532075,
+                  "scenario_mean": 3.3433
+                }
+              ]
+            },
+            {
+              "label": "Low-scoring game",
+              "definition": "Teams combine for 34 points or fewer.",
+              "frequency": 0.3423,
+              "workload": [
+                {
+                  "player": "Kenneth Walker III",
+                  "team": "KC",
+                  "stat": "carries",
+                  "script_mean": 7.193397604440549,
+                  "scenario_mean": 8.1568
+                },
+                {
+                  "player": "Blake Corum",
+                  "team": "LA",
+                  "stat": "carries",
+                  "script_mean": 11.036517674554485,
+                  "scenario_mean": 12.6501
+                },
+                {
+                  "player": "Rashee Rice",
+                  "team": "KC",
+                  "stat": "receptions",
+                  "script_mean": 3.2953549517966696,
+                  "scenario_mean": 3.9116
+                },
+                {
+                  "player": "Konata Mumpfield",
+                  "team": "LA",
+                  "stat": "receptions",
+                  "script_mean": 2.8068945369558866,
+                  "scenario_mean": 3.3433
+                }
+              ]
+            },
+            {
+              "label": "Shootout",
+              "definition": "Teams combine for at least 55 points and each scores at least 24.",
+              "frequency": 0.1021,
+              "workload": [
+                {
+                  "player": "Kenneth Walker III",
+                  "team": "KC",
+                  "stat": "carries",
+                  "script_mean": 9.616062683643486,
+                  "scenario_mean": 8.1568
+                },
+                {
+                  "player": "Blake Corum",
+                  "team": "LA",
+                  "stat": "carries",
+                  "script_mean": 15.037218413320275,
+                  "scenario_mean": 12.6501
+                },
+                {
+                  "player": "Rashee Rice",
+                  "team": "KC",
+                  "stat": "receptions",
+                  "script_mean": 4.918707149853085,
+                  "scenario_mean": 3.9116
+                },
+                {
+                  "player": "Konata Mumpfield",
+                  "team": "LA",
+                  "stat": "receptions",
+                  "script_mean": 4.343780607247797,
+                  "scenario_mean": 3.3433
+                }
+              ]
+            }
+          ]
+        },
+        "heavy_rain": {
+          "verified": true,
+          "count": 10000,
+          "seed": 42,
+          "generated_at": "2026-12-03T21:34:23.542301+00:00",
+          "conditions": "Rain preset with hypothetical outdoor exposure. Pass-heavy drives receive less weight.",
+          "scores": {
+            "away": {
+              "p10": 9.0,
+              "p50": 20.0,
+              "p90": 34.0
+            },
+            "home": {
+              "p10": 9.0,
+              "p50": 20.0,
+              "p90": 34.0
+            }
+          },
+          "scripts": [
+            {
+              "label": "Close game",
+              "definition": "Final margin of seven points or fewer.",
+              "frequency": 0.3832,
+              "workload": [
+                {
+                  "player": "Kenneth Walker III",
+                  "team": "KC",
+                  "stat": "carries",
+                  "script_mean": 8.445459290187891,
+                  "scenario_mean": 8.6931
+                },
+                {
+                  "player": "Blake Corum",
+                  "team": "LA",
+                  "stat": "carries",
+                  "script_mean": 13.022181628392484,
+                  "scenario_mean": 13.3694
+                },
+                {
+                  "player": "Rashee Rice",
+                  "team": "KC",
+                  "stat": "receptions",
+                  "script_mean": 3.7656576200417535,
+                  "scenario_mean": 3.794
+                },
+                {
+                  "player": "Konata Mumpfield",
+                  "team": "LA",
+                  "stat": "receptions",
+                  "script_mean": 3.1612734864300625,
+                  "scenario_mean": 3.2289
+                }
+              ]
+            },
+            {
+              "label": "One team pulls away",
+              "definition": "Final margin of at least 14 points.",
+              "frequency": 0.3742,
+              "workload": [
+                {
+                  "player": "Kenneth Walker III",
+                  "team": "KC",
+                  "stat": "carries",
+                  "script_mean": 8.92009620523784,
+                  "scenario_mean": 8.6931
+                },
+                {
+                  "player": "Blake Corum",
+                  "team": "LA",
+                  "stat": "carries",
+                  "script_mean": 13.756814537680384,
+                  "scenario_mean": 13.3694
+                },
+                {
+                  "player": "Rashee Rice",
+                  "team": "KC",
+                  "stat": "receptions",
+                  "script_mean": 3.860235168359166,
+                  "scenario_mean": 3.794
+                },
+                {
+                  "player": "Konata Mumpfield",
+                  "team": "LA",
+                  "stat": "receptions",
+                  "script_mean": 3.308925708177445,
+                  "scenario_mean": 3.2289
+                }
+              ]
+            },
+            {
+              "label": "Low-scoring game",
+              "definition": "Teams combine for 34 points or fewer.",
+              "frequency": 0.3364,
+              "workload": [
+                {
+                  "player": "Kenneth Walker III",
+                  "team": "KC",
+                  "stat": "carries",
+                  "script_mean": 7.546373365041617,
+                  "scenario_mean": 8.6931
+                },
+                {
+                  "player": "Blake Corum",
+                  "team": "LA",
+                  "stat": "carries",
+                  "script_mean": 11.683412604042806,
+                  "scenario_mean": 13.3694
+                },
+                {
+                  "player": "Rashee Rice",
+                  "team": "KC",
+                  "stat": "receptions",
+                  "script_mean": 3.181629013079667,
+                  "scenario_mean": 3.794
+                },
+                {
+                  "player": "Konata Mumpfield",
+                  "team": "LA",
+                  "stat": "receptions",
+                  "script_mean": 2.7063020214030917,
+                  "scenario_mean": 3.2289
+                }
+              ]
+            },
+            {
+              "label": "Shootout",
+              "definition": "Teams combine for at least 55 points and each scores at least 24.",
+              "frequency": 0.1052,
+              "workload": [
+                {
+                  "player": "Kenneth Walker III",
+                  "team": "KC",
+                  "stat": "carries",
+                  "script_mean": 10.246197718631178,
+                  "scenario_mean": 8.6931
+                },
+                {
+                  "player": "Blake Corum",
+                  "team": "LA",
+                  "stat": "carries",
+                  "script_mean": 15.76615969581749,
+                  "scenario_mean": 13.3694
+                },
+                {
+                  "player": "Rashee Rice",
+                  "team": "KC",
+                  "stat": "receptions",
+                  "script_mean": 4.883079847908745,
+                  "scenario_mean": 3.794
+                },
+                {
+                  "player": "Konata Mumpfield",
+                  "team": "LA",
+                  "stat": "receptions",
+                  "script_mean": 4.100760456273764,
+                  "scenario_mean": 3.2289
+                }
+              ]
+            }
+          ]
+        },
+        "strong_wind": {
+          "verified": true,
+          "count": 10000,
+          "seed": 42,
+          "generated_at": "2026-12-03T21:34:31.822162+00:00",
+          "conditions": "Wind preset with hypothetical outdoor exposure. Pass-heavy drives and drives with long field-goal attempts receive less weight.",
+          "scores": {
+            "away": {
+              "p10": 9.0,
+              "p50": 20.0,
+              "p90": 34.0
+            },
+            "home": {
+              "p10": 7.0,
+              "p50": 20.0,
+              "p90": 34.0
+            }
+          },
+          "scripts": [
+            {
+              "label": "Close game",
+              "definition": "Final margin of seven points or fewer.",
+              "frequency": 0.3888,
+              "workload": [
+                {
+                  "player": "Kenneth Walker III",
+                  "team": "KC",
+                  "stat": "carries",
+                  "script_mean": 8.704989711934155,
+                  "scenario_mean": 8.8747
+                },
+                {
+                  "player": "Blake Corum",
+                  "team": "LA",
+                  "stat": "carries",
+                  "script_mean": 13.284722222222221,
+                  "scenario_mean": 13.6584
+                },
+                {
+                  "player": "Rashee Rice",
+                  "team": "KC",
+                  "stat": "receptions",
+                  "script_mean": 3.5771604938271606,
+                  "scenario_mean": 3.6323
+                },
+                {
+                  "player": "Konata Mumpfield",
+                  "team": "LA",
+                  "stat": "receptions",
+                  "script_mean": 3.165895061728395,
+                  "scenario_mean": 3.2116
+                }
+              ]
+            },
+            {
+              "label": "One team pulls away",
+              "definition": "Final margin of at least 14 points.",
+              "frequency": 0.3706,
+              "workload": [
+                {
+                  "player": "Kenneth Walker III",
+                  "team": "KC",
+                  "stat": "carries",
+                  "script_mean": 8.991365353480841,
+                  "scenario_mean": 8.8747
+                },
+                {
+                  "player": "Blake Corum",
+                  "team": "LA",
+                  "stat": "carries",
+                  "script_mean": 14.145979492714517,
+                  "scenario_mean": 13.6584
+                },
+                {
+                  "player": "Rashee Rice",
+                  "team": "KC",
+                  "stat": "receptions",
+                  "script_mean": 3.7083108472746895,
+                  "scenario_mean": 3.6323
+                },
+                {
+                  "player": "Konata Mumpfield",
+                  "team": "LA",
+                  "stat": "receptions",
+                  "script_mean": 3.2835941716135997,
+                  "scenario_mean": 3.2116
+                }
+              ]
+            },
+            {
+              "label": "Low-scoring game",
+              "definition": "Teams combine for 34 points or fewer.",
+              "frequency": 0.3315,
+              "workload": [
+                {
+                  "player": "Kenneth Walker III",
+                  "team": "KC",
+                  "stat": "carries",
+                  "script_mean": 7.869683257918552,
+                  "scenario_mean": 8.8747
+                },
+                {
+                  "player": "Blake Corum",
+                  "team": "LA",
+                  "stat": "carries",
+                  "script_mean": 12.027149321266968,
+                  "scenario_mean": 13.6584
+                },
+                {
+                  "player": "Rashee Rice",
+                  "team": "KC",
+                  "stat": "receptions",
+                  "script_mean": 3.038914027149321,
+                  "scenario_mean": 3.6323
+                },
+                {
+                  "player": "Konata Mumpfield",
+                  "team": "LA",
+                  "stat": "receptions",
+                  "script_mean": 2.6627450980392156,
+                  "scenario_mean": 3.2116
+                }
+              ]
+            },
+            {
+              "label": "Shootout",
+              "definition": "Teams combine for at least 55 points and each scores at least 24.",
+              "frequency": 0.1155,
+              "workload": [
+                {
+                  "player": "Kenneth Walker III",
+                  "team": "KC",
+                  "stat": "carries",
+                  "script_mean": 10.589610389610389,
+                  "scenario_mean": 8.8747
+                },
+                {
+                  "player": "Blake Corum",
+                  "team": "LA",
+                  "stat": "carries",
+                  "script_mean": 15.996536796536796,
+                  "scenario_mean": 13.6584
+                },
+                {
+                  "player": "Rashee Rice",
+                  "team": "KC",
+                  "stat": "receptions",
+                  "script_mean": 4.548917748917749,
+                  "scenario_mean": 3.6323
+                },
+                {
+                  "player": "Konata Mumpfield",
+                  "team": "LA",
+                  "stat": "receptions",
+                  "script_mean": 3.9454545454545453,
+                  "scenario_mean": 3.2116
+                }
+              ]
+            }
+          ]
+        },
+        "heavy_rain_strong_wind": {
+          "verified": true,
+          "count": 10000,
+          "seed": 42,
+          "generated_at": "2026-12-03T21:34:40.371073+00:00",
+          "conditions": "Combined presets with hypothetical outdoor exposure. Both pass penalties and the wind penalty for long field-goal attempts apply.",
+          "scores": {
+            "away": {
+              "p10": 9.0,
+              "p50": 20.0,
+              "p90": 34.0
+            },
+            "home": {
+              "p10": 7.0,
+              "p50": 20.0,
+              "p90": 34.0
+            }
+          },
+          "scripts": [
+            {
+              "label": "Close game",
+              "definition": "Final margin of seven points or fewer.",
+              "frequency": 0.3744,
+              "workload": [
+                {
+                  "player": "Kenneth Walker III",
+                  "team": "KC",
+                  "stat": "carries",
+                  "script_mean": 9.119391025641026,
+                  "scenario_mean": 9.3627
+                },
+                {
+                  "player": "Blake Corum",
+                  "team": "LA",
+                  "stat": "carries",
+                  "script_mean": 14.225160256410257,
+                  "scenario_mean": 14.5289
+                },
+                {
+                  "player": "Rashee Rice",
+                  "team": "KC",
+                  "stat": "receptions",
+                  "script_mean": 3.4941239316239314,
+                  "scenario_mean": 3.519
+                },
+                {
+                  "player": "Konata Mumpfield",
+                  "team": "LA",
+                  "stat": "receptions",
+                  "script_mean": 3.0256410256410255,
+                  "scenario_mean": 3.0627
+                }
+              ]
+            },
+            {
+              "label": "One team pulls away",
+              "definition": "Final margin of at least 14 points.",
+              "frequency": 0.3753,
+              "workload": [
+                {
+                  "player": "Kenneth Walker III",
+                  "team": "KC",
+                  "stat": "carries",
+                  "script_mean": 9.5603517186251,
+                  "scenario_mean": 9.3627
+                },
+                {
+                  "player": "Blake Corum",
+                  "team": "LA",
+                  "stat": "carries",
+                  "script_mean": 15.001598721023182,
+                  "scenario_mean": 14.5289
+                },
+                {
+                  "player": "Rashee Rice",
+                  "team": "KC",
+                  "stat": "receptions",
+                  "script_mean": 3.5619504396482813,
+                  "scenario_mean": 3.519
+                },
+                {
+                  "player": "Konata Mumpfield",
+                  "team": "LA",
+                  "stat": "receptions",
+                  "script_mean": 3.099387156941114,
+                  "scenario_mean": 3.0627
+                }
+              ]
+            },
+            {
+              "label": "Low-scoring game",
+              "definition": "Teams combine for 34 points or fewer.",
+              "frequency": 0.3277,
+              "workload": [
+                {
+                  "player": "Kenneth Walker III",
+                  "team": "KC",
+                  "stat": "carries",
+                  "script_mean": 8.23741226731767,
+                  "scenario_mean": 9.3627
+                },
+                {
+                  "player": "Blake Corum",
+                  "team": "LA",
+                  "stat": "carries",
+                  "script_mean": 12.78730546231309,
+                  "scenario_mean": 14.5289
+                },
+                {
+                  "player": "Rashee Rice",
+                  "team": "KC",
+                  "stat": "receptions",
+                  "script_mean": 2.958193469636863,
+                  "scenario_mean": 3.519
+                },
+                {
+                  "player": "Konata Mumpfield",
+                  "team": "LA",
+                  "stat": "receptions",
+                  "script_mean": 2.5480622520598106,
+                  "scenario_mean": 3.0627
+                }
+              ]
+            },
+            {
+              "label": "Shootout",
+              "definition": "Teams combine for at least 55 points and each scores at least 24.",
+              "frequency": 0.119,
+              "workload": [
+                {
+                  "player": "Kenneth Walker III",
+                  "team": "KC",
+                  "stat": "carries",
+                  "script_mean": 10.947899159663866,
+                  "scenario_mean": 9.3627
+                },
+                {
+                  "player": "Blake Corum",
+                  "team": "LA",
+                  "stat": "carries",
+                  "script_mean": 17.00420168067227,
+                  "scenario_mean": 14.5289
+                },
+                {
+                  "player": "Rashee Rice",
+                  "team": "KC",
+                  "stat": "receptions",
+                  "script_mean": 4.404201680672269,
+                  "scenario_mean": 3.519
+                },
+                {
+                  "player": "Konata Mumpfield",
+                  "team": "LA",
+                  "stat": "receptions",
+                  "script_mean": 3.8823529411764706,
+                  "scenario_mean": 3.0627
+                }
+              ]
+            }
+          ]
+        },
+        "forecast": {
+          "unavailable_reason": "Forecast unavailable. No verified forecast was mapped to a model preset."
+        }
+      },
+      "venue": "SoFi Stadium",
+      "roof": "Fixed roof",
+      "simulation_note": "The sampler uses Weeks 1\u201312 drives and omits overtime and uncommon scoring plays. Weather presets are what-if assumptions without calibrated rain or wind thresholds. At covered SoFi Stadium, the rain and wind runs represent hypothetical outdoor exposure."
+    },
+    {
+      "id": "DET-ATL",
+      "away": "DET",
+      "home": "ATL",
+      "kickoff": "2026-12-06T13:00:00-05:00",
+      "scenarios": {},
+      "venue": "Mercedes-Benz Stadium"
+    },
+    {
+      "id": "JAX-CHI",
+      "away": "JAX",
+      "home": "CHI",
+      "kickoff": "2026-12-06T13:00:00-05:00",
+      "scenarios": {},
+      "venue": "Soldier Field"
+    },
+    {
+      "id": "CIN-CLE",
+      "away": "CIN",
+      "home": "CLE",
+      "kickoff": "2026-12-06T13:00:00-05:00",
+      "scenarios": {},
+      "venue": "Huntington Bank Field"
+    },
+    {
+      "id": "GB-NO",
+      "away": "GB",
+      "home": "NO",
+      "kickoff": "2026-12-06T13:00:00-05:00",
+      "scenarios": {},
+      "venue": "Caesars Superdome"
+    },
+    {
+      "id": "SF-NYG",
+      "away": "SF",
+      "home": "NYG",
+      "kickoff": "2026-12-06T13:00:00-05:00",
+      "scenarios": {},
+      "venue": "MetLife Stadium"
+    },
+    {
+      "id": "LAC-TB",
+      "away": "LAC",
+      "home": "TB",
+      "kickoff": "2026-12-06T13:00:00-05:00",
+      "scenarios": {},
+      "venue": "Raymond James Stadium"
+    },
+    {
+      "id": "WAS-TEN",
+      "away": "WAS",
+      "home": "TEN",
+      "kickoff": "2026-12-06T13:00:00-05:00",
+      "scenarios": {},
+      "venue": "Nissan Stadium"
+    },
+    {
+      "id": "PHI-ARI",
+      "away": "PHI",
+      "home": "ARI",
+      "kickoff": "2026-12-06T16:05:00-05:00",
+      "scenarios": {},
+      "venue": "State Farm Stadium"
+    },
+    {
+      "id": "MIA-DEN",
+      "away": "MIA",
+      "home": "DEN",
+      "kickoff": "2026-12-06T16:05:00-05:00",
+      "scenarios": {},
+      "venue": "Empower Field at Mile High"
+    },
+    {
+      "id": "CAR-MIN",
+      "away": "CAR",
+      "home": "MIN",
+      "kickoff": "2026-12-06T16:25:00-05:00",
+      "scenarios": {},
+      "venue": "U.S. Bank Stadium"
+    },
+    {
+      "id": "BUF-NE",
+      "away": "BUF",
+      "home": "NE",
+      "kickoff": "2026-12-06T16:25:00-05:00",
+      "scenarios": {},
+      "venue": "Gillette Stadium"
+    },
+    {
+      "id": "HOU-PIT",
+      "away": "HOU",
+      "home": "PIT",
+      "kickoff": "2026-12-06T20:20:00-05:00",
+      "scenarios": {},
+      "venue": "Acrisure Stadium"
+    },
+    {
+      "id": "DAL-SEA",
+      "away": "DAL",
+      "home": "SEA",
+      "kickoff": "2026-12-07T20:15:00-05:00",
+      "scenarios": {},
+      "venue": "Lumen Field"
+    }
+  ],
+  "venue_source": "https://media.nfl.com/content/dam/communications/football-communications/2026/capsules/Week%2013%20Capsules.pdf"
+}

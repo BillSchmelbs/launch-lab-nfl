@@ -3830,7 +3830,7 @@ function renderPlayer(player) {
 
 function setupNav() {
 
-    $$(".navbtn")
+    $$(".navbtn[data-tab]")
     .forEach(
         button => {
 
@@ -3884,6 +3884,9 @@ function setupNav() {
         }
     );
 
+
+    const initialTab = new URLSearchParams(location.search).get("tab");
+    $$(".navbtn[data-tab]").find(button => button.dataset.tab === initialTab)?.click();
 
     [
         "search",

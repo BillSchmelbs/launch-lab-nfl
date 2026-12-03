@@ -64,3 +64,28 @@ wind labels describe donor-drive reweighting assumptions without calibrated
 rainfall or wind-speed thresholds. They represent hypothetical outdoor exposure
 for this covered venue. Workload summaries use sampled carries and completed
 receptions. The original engine does not track simulated targets.
+
+### Scoreboard and script medians
+
+Every script with matching trials includes its own count and score percentiles.
+Update its predicate and description together in `SCRIPTS` in the exporter to
+change the definition. The page lists every script in the export. For no
+matching trials, the export gives a zero count and omits the score distribution.
+
+To supply a representative box score, add an optional `box_players` array to
+each private batch. Each entry has `player`, `team`, `position`, and a `stats`
+object whose stat keys contain integer arrays in the same order as `trials`.
+List players in the order they should appear within each team and position.
+
+| Position | Display slots per team | Stat keys |
+| --- | ---: | --- |
+| QB | 1 | `pass_yd`, `pass_td`, `int` |
+| RB | 2 | `carries`, `rush_yd`, `rush_td` |
+| WR | 3 | `rec`, `rec_yd`, `rec_td` |
+| TE | 1 | `rec`, `rec_yd`, `rec_td` |
+| K | 1 | `fg_made`, `xp` |
+
+The exporter chooses the trial with the smallest combined absolute difference
+from the two team medians in the selected script or weather scenario. The
+first matching trial breaks ties. The public payload includes only that
+trial's selected box score and aggregate figures. Keep the full arrays private.

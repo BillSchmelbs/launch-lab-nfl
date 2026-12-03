@@ -32,6 +32,34 @@ def percentiles(values):
     return result
 
 
+BOX_STATS = {
+    "QB": {"pass_yd", "pass_td", "int"},
+    "RB": {"carries", "rush_yd", "rush_td"},
+    "WR": {"rec", "rec_yd", "rec_td"},
+    "TE": {"rec", "rec_yd", "rec_td"},
+    "K": {"fg_made", "xp"},
+}
+
+
+def summarize(trials, selected, players):
+    scores = {side: percentiles([trials[i][side] for i in selected]) for side in ("away", "home")}
+    summary = {"scores": scores}
+    if players:
+        # Choose one real trial closest to both medians. Keep the first on ties.
+        index = min(selected, key=lambda i: sum(
+            abs(trials[i][side] - scores[side]["p50"]) for side in scores
+        ))
+        summary["box_score"] = {
+            **{side: trials[index][side] for side in scores},
+            "players": [
+                {"player": row["player"], "team": row["team"], "position": row["position"],
+                 "stats": {key: values[index] for key, values in row["stats"].items()}}
+                for row in players
+            ],
+        }
+    return summary
+
+
 def aggregate(batch):
     trials = batch["trials"]
     if not trials or not timestamp(batch["generated_at"]) or type(batch["seed"]) is not int:
@@ -52,10 +80,22 @@ def aggregate(batch):
         key = (player["player"], player["team"], player["stat"])
         workload_values[key] = values
 
+    box_players = batch.get("box_players", [])
+    for row in box_players:
+        allowed = BOX_STATS.get(row["position"])
+        if not allowed or not row["stats"] or not row["stats"].keys() <= allowed:
+            raise ValueError("Unsupported box score position or statistic")
+        if any(len(values) != len(trials) or any(type(value) is not int for value in values)
+               for values in row["stats"].values()):
+            raise ValueError("Box score statistics require one integer per trial")
+
     scripts = []
     for label, definition, matches in SCRIPTS:
         selected = [i for i, trial in enumerate(trials) if matches(trial["away"], trial["home"])]
         script = {"label": label, "definition": definition, "frequency": len(selected) / len(trials)}
+        script["count"] = len(selected)
+        if selected:
+            script.update(summarize(trials, selected, box_players))
         if selected and workload_values:
             script["workload"] = [
                 {"player": player, "team": team, "stat": stat,
@@ -66,7 +106,7 @@ def aggregate(batch):
     return {
         "verified": True, "count": len(trials), "seed": batch["seed"],
         "generated_at": batch["generated_at"], "conditions": batch.get("conditions", ""),
-        "scores": {side: percentiles([trial[side] for trial in trials]) for side in ("away", "home")},
+        **summarize(trials, range(len(trials)), box_players),
         "scripts": scripts,
     }
 
@@ -92,8 +132,8 @@ def export(slate, batches):
             game["forecast"] = {field: forecast[field] for field in ("summary", "captured_at")}
         if batch.get("roof"):
             game["roof"] = batch["roof"]
-        if any(player["team"] not in (game["away"], game["home"]) for player in batch.get("workload", [])):
-            raise ValueError(f"Workload team does not match game {game_id}")
+        if any(player["team"] not in (game["away"], game["home"]) for player in batch.get("workload", []) + batch.get("box_players", [])):
+            raise ValueError(f"Player team does not match game {game_id}")
         result = aggregate(batch)
         run_settings[game_id].add((result["seed"], result["count"]))
         game.setdefault("scenarios", {})[key] = result

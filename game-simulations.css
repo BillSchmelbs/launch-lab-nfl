@@ -107,3 +107,81 @@
         font-size: clamp(1.75rem, 10vw, 2.5rem) !important;
     }
 }
+
+.sim-scoreboard {
+    margin: 12px 0 16px;
+    padding: 16px 10px;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: #09121e;
+    text-align: center;
+}
+
+.sim-scoreboard h3 {
+    margin: 0 0 10px;
+}
+
+.sim-score-grid,
+.sim-box-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.sim-score-grid > div {
+    display: grid;
+    gap: 4px;
+}
+
+.sim-score-grid strong {
+    color: var(--mint);
+    font-size: clamp(2.25rem, 6vw, 4rem);
+    font-variant-numeric: tabular-nums;
+    line-height: 1;
+}
+
+.sim-score-grid small {
+    color: var(--muted);
+}
+
+.sim-box-grid h4 {
+    margin-bottom: 6px;
+}
+
+.sim-box-grid table {
+    max-width: none;
+    font-size: .875rem;
+    font-variant-numeric: tabular-nums;
+}
+
+.sim-box-grid tbody tr:first-child {
+    background: var(--panel2);
+}
+
+.sim-box-grid td,
+.sim-box-grid th:not(:first-child) {
+    text-align: right;
+}
+
+.sim-box-switch {
+    display: none;
+}
+
+@media (max-width: 760px) {
+    .sim-box-switch {
+        display: grid;
+    }
+
+    .sim-box-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .sim-box-grid[data-team="away"] [data-side="home"],
+    .sim-box-grid[data-team="home"] [data-side="away"] {
+        display: none;
+    }
+}
+
+.sim-model-note > summary {
+    padding-inline: 0;
+}

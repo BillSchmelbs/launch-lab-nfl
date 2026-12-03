@@ -78,38 +78,108 @@ function renderResult(parent, game, key) {
         add(parent, "p", `What-if scenario · ${result.conditions || SCENARIOS[key]}`);
     }
 
-    const table = add(parent, "table", "");
-    const header = table.createTHead().insertRow();
-    for (const heading of ["Team", "Typical score (median)", "10th–90th percentile"]) {
-        add(header, "th", heading).scope = "col";
+    const scoreboard = add(parent, "section", "");
+    scoreboard.className = "sim-scoreboard";
+    const scriptLabel = add(parent, "label", "Game script");
+    scriptLabel.className = "sim-scenario-label";
+    const scriptSelect = add(scriptLabel, "select", "");
+    scriptSelect.className = "sim-scenario";
+    scriptSelect.add(new Option("All simulations", "all"));
+    const scripts = result.scripts;
+    for (const [i, script] of scripts.entries()) {
+        scriptSelect.add(new Option(`${script.label} · ${percent.format(script.frequency)}`, i));
     }
-    const body = table.createTBody();
-    for (const side of ["away", "home"]) {
-        const score = result.scores[side];
-        const row = body.insertRow();
-        add(row, "th", TEAMS[game[side]] || game[side]).scope = "row";
-        add(row, "td", number.format(score.p50));
-        add(row, "td", `${number.format(score.p10)}–${number.format(score.p90)}`);
-    }
-
-    add(parent, "p", "The 10th–90th percentile range spans the middle 80% of simulated scores for each team.");
-    add(parent, "p", `${number.format(result.count)} simulations · Generated ${time(timestampFormat, result.generated_at)} ET`).className = "sim-meta";
-    add(parent, "h3", "Game scripts");
-    add(parent, "p", "Frequencies are shares of runs for this scenario. Categories can overlap, so percentages may add up to more than 100%.");
-    const list = add(parent, "ul", "");
-    for (const script of [...result.scripts].sort((a, b) => b.frequency - a.frequency)) {
-        const item = add(list, "li", "");
-        add(item, "strong", `${script.label} · ${percent.format(script.frequency)}`);
-        item.append(` — ${script.definition}`);
-        if (script.workload?.length) {
-            const workloads = add(item, "ul", "");
+    const detail = add(parent, "div", "");
+    function showSelection() {
+        const script = scripts[scriptSelect.value];
+        const selection = script || result;
+        scoreboard.replaceChildren();
+        detail.replaceChildren();
+        add(scoreboard, "h3", script ? `${script.label} · Median team scores` : "Median team scores");
+        const scores = add(scoreboard, "div", "");
+        scores.className = "sim-score-grid";
+        for (const side of ["away", "home"]) {
+            const team = add(scores, "div", "");
+            const score = selection.scores?.[side];
+            add(team, "span", TEAMS[game[side]] || game[side]);
+            add(team, "strong", validScore(score) ? number.format(score.p50) : "—");
+            if (validScore(score)) {
+                add(team, "small", `${number.format(score.p10)}–${number.format(score.p90)} pts · 10th–90th percentile`);
+            }
+        }
+        if (script) {
+            const count = script.count ?? Math.round(script.frequency * result.count);
+            add(detail, "p", `${script.definition} ${number.format(count)} of ${number.format(result.count)} simulations matched. Scripts can overlap.`);
+        }
+        if (!selection.scores) {
+            add(detail, "p", script?.count === 0 ? "No simulations matched this script." : "Score breakdown unavailable for this script.");
+        }
+        if (selection.scores) {
+            add(detail, "p", "Each team’s median is calculated separately. The two medians may come from different games. The range shows the middle 80% of scores.").className = "sim-meta";
+        }
+        if (selection.box_score) renderBoxScore(detail, game, selection.box_score);
+        if (script?.workload?.length) {
+            add(detail, "h3", "Workload vs. all runs in this weather scenario");
+            const list = add(detail, "ul", "");
             for (const shift of script.workload) {
                 const delta = shift.script_mean - shift.scenario_mean;
-                const change = delta >= 0 ? `+${number.format(delta)}` : number.format(delta);
-                add(workloads, "li", `${shift.player}, ${shift.team} · ${number.format(shift.script_mean)} ${shift.stat} per game (${change} vs. all runs in this scenario)`);
+                const change = number.format(delta);
+                add(list, "li", `${shift.player}, ${shift.team} · ${number.format(shift.script_mean)} ${shift.stat} per game (${delta > 0 && change !== "0" ? "+" : ""}${change})`);
             }
         }
     }
+    scriptSelect.addEventListener("change", showSelection);
+    showSelection();
+
+    add(parent, "p", `${number.format(result.count)} simulations · Generated ${time(timestampFormat, result.generated_at)} ET`).className = "sim-meta";
+}
+
+const BOX_POSITIONS = [
+    ["QB", 1, {pass_yd: "Pass yds", pass_td: "Pass TD", int: "INT"}],
+    ["RB", 2, {carries: "Car", rush_yd: "Rush yds", rush_td: "Rush TD"}],
+    ["WR", 3, {rec: "Rec", rec_yd: "Rec yds", rec_td: "Rec TD"}],
+    ["TE", 1, {rec: "Rec", rec_yd: "Rec yds", rec_td: "Rec TD"}],
+    ["K", 1, {fg_made: "FG made", xp: "XP made"}],
+];
+
+function renderBoxScore(parent, game, box) {
+    add(parent, "h3", "Representative box score");
+    add(parent, "p", `${TEAMS[game.away] || game.away} ${box.away}–${box.home} ${TEAMS[game.home] || game.home} · One simulated game nearest to the selected medians.`);
+    const teamLabel = add(parent, "label", "Box score team");
+    teamLabel.className = "sim-box-switch sim-scenario-label";
+    const switcher = add(teamLabel, "select", "");
+    switcher.className = "sim-scenario";
+    const columns = add(parent, "div", "");
+    columns.className = "sim-box-grid";
+    for (const side of ["away", "home"]) {
+        const name = TEAMS[game[side]] || game[side];
+        switcher.add(new Option(name, side));
+        const team = add(columns, "section", "");
+        team.dataset.side = side;
+        add(team, "h4", name);
+        const players = box.players.filter(player => player.team === game[side]);
+        const table = add(team, "table", "");
+        table.setAttribute("aria-label", `${name} representative box score`);
+        for (const [position, limit, stats] of BOX_POSITIONS) {
+            const group = table.createTBody();
+            const headings = group.insertRow();
+            add(headings, "th", position).scope = "col";
+            for (const label of Object.values(stats)) add(headings, "th", label).scope = "col";
+            const rows = players.filter(player => player.position === position).slice(0, limit);
+            if (!rows.length) {
+                add(group.insertRow(), "td", "Unavailable").colSpan = headings.cells.length;
+            }
+            for (const player of rows) {
+                const row = group.insertRow();
+                add(row, "th", player.player).scope = "row";
+                for (const key of Object.keys(stats)) {
+                    add(row, "td", Number.isFinite(player.stats[key]) ? number.format(player.stats[key]) : "—");
+                }
+            }
+        }
+    }
+    columns.dataset.team = "away";
+    switcher.addEventListener("change", () => { columns.dataset.team = switcher.value; });
 }
 
 function renderGame(game) {
@@ -125,10 +195,10 @@ function renderGame(game) {
     venue.textContent = [game.venue, game.roof && `Roof: ${game.roof}`].filter(Boolean).join(" · ");
     venue.hidden = !venue.textContent;
     if (game.simulation_note) {
-        const note = document.createElement("p");
-        note.className = "sim-meta";
-        note.textContent = game.simulation_note;
-        card.querySelector(".sim-scenario-label").before(note);
+        const note = add(card.querySelector(".sim-body"), "details", "");
+        note.className = "sim-meta sim-model-note";
+        add(note, "summary", "Model notes");
+        add(note, "p", game.simulation_note);
     }
     const captured = time(timestampFormat, game.forecast?.captured_at);
     card.querySelector(".sim-forecast").textContent = game.forecast?.summary && captured

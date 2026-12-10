@@ -2,15 +2,24 @@
   "product": "Launch Lab NFL",
   "current": {
     "season": 2026,
-    "week": 13,
-    "week_key": "2026-13",
-    "label": "2026 Week 13",
+    "week": 14,
+    "week_key": "2026-14",
+    "label": "2026 Week 14",
     "site_state": "REGULAR_SEASON",
-    "week_file": "week-2026-13.json",
-    "headline_file": "headlines-2026-13.json",
+    "week_file": "week-2026-14.json",
+    "headline_file": "headlines-2026-14.json",
     "model_version": "V2"
   },
   "available_weeks": [
+    {
+      "season": 2026,
+      "week": 14,
+      "week_key": "2026-14",
+      "label": "2026 Week 14",
+      "site_state": "REGULAR_SEASON",
+      "week_file": "week-2026-14.json",
+      "headline_file": "headlines-2026-14.json"
+    },
     {
       "season": 2026,
       "week": 13,
@@ -138,5 +147,5 @@
       "headline_file": null
     }
   ],
-  "created_at_utc": "2026-12-06T17:28:23.918756+00:00"
+  "created_at_utc": "2026-12-10T19:53:16.925399+00:00"
 }
